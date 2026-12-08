@@ -5,79 +5,51 @@ using namespace std;
 class Student
 {
 public:
-    int rollNo;
+    int roll;
     string name;
-    string course;
+    float marks;
 
-    void getData()
+    void addStudent()
     {
+        ofstream file("student.txt", ios::app);
+
         cout << "Enter Roll Number: ";
-        cin >> rollNo;
+        cin >> roll;
 
         cout << "Enter Name: ";
         cin >> name;
 
-        cout << "Enter Course: ";
-        cin >> course;
+        cout << "Enter Marks: ";
+        cin >> marks;
+
+        file << roll << " " << name << " " << marks << endl;
+
+        file.close();
+
+        cout << "Student record saved!";
     }
 
-    void displayData()
+    void displayStudent()
     {
-        cout << "\nRoll Number: " << rollNo;
-        cout << "\nName: " << name;
-        cout << "\nCourse: " << course << endl;
+        ifstream file("student.txt");
+
+        cout << "\nStudent Records:\n";
+
+        while (file >> roll >> name >> marks)
+        {
+            cout << roll << " " << name << " " << marks << endl;
+        }
+
+        file.close();
     }
 };
 
 int main()
 {
     Student s;
-    int choice;
 
-    cout << "1. Store Student Record";
-    cout << "\n2. Retrieve Student Record";
-    cout << "\nEnter your choice: ";
-    cin >> choice;
-
-    if (choice == 1)
-    {
-        ofstream fout("student.txt", ios::app);
-
-        s.getData();
-
-        fout << s.rollNo << " "
-             << s.name << " "
-             << s.course << endl;
-
-        fout.close();
-
-        cout << "\nStudent record saved successfully!";
-    }
-
-    else if (choice == 2)
-    {
-        ifstream fin("student.txt");
-
-        if (!fin)
-        {
-            cout << "File not found!";
-            return 0;
-        }
-
-        cout << "\nStudent Records:\n";
-
-        while (fin >> s.rollNo >> s.name >> s.course)
-        {
-            s.displayData();
-        }
-
-        fin.close();
-    }
-
-    else
-    {
-        cout << "Invalid Choice!";
-    }
+    s.addStudent();
+    s.displayStudent();
 
     return 0;
 }
